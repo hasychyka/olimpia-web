@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center fade-in">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold text-primary">Редагування питання</h2>
+            <a href="/edit_test/{{ test_id }}" class="btn btn-outline-dark rounded-pill px-4">Назад</a>
+        </div>
+
+        <div class="glass-card p-4">
+            <form method="POST">
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Текст запитання:</label>
+                    <textarea name="tekst_zapytannya" class="form-control rounded-3" rows="3" required>{{ question.tekst_zapytannya }}</textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Кількість балів:</label>
+                    <input type="number" name="baly" class="form-control rounded-pill" value="{{ question.baly }}" min="1" max="12" style="width: 100px;" required>
+                </div>
+
+                <hr class="my-4 text-muted">
+                <h5 class="mb-3">Варіанти відповідей (виберіть правильний):</h5>
+
+                <div class="row g-3">
+                    {% for variant in variants %}
+                    <div class="col-12">
+                        <div class="input-group">
+                            <div class="input-group-text bg-white border-end-0">
+                                <input class="form-check-input mt-0" type="radio" name="correct_variant" value="{{ variant.id }}"
+                                       {% if variant.chy_pravylno %}checked{% endif %} required>
+                            </div>
+                            <input type="text" name="variant_{{ variant.id }}" class="form-control rounded-end-pill" value="{{ variant.tekst_variantu }}" required>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-grid mt-5">
+                    <button type="submit" class="btn btn-primary btn-custom py-3 shadow">
+                        <i class="bi bi-save me-2"></i>Зберегти зміни
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

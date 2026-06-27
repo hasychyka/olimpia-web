@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center fade-in">
+    <div class="col-lg-10">
+        <div class="d-flex align-items-center mb-4">
+            <h2 class="fw-bold text-primary">Дошка Пошани</h2>
+            <a href="/dashboard" class="btn btn-outline-dark rounded-pill ms-auto">
+                <i class="bi bi-arrow-left me-1"></i> Назад
+            </a>
+        </div>
+
+        <div class="glass-card p-4">
+            <h4 class="text-center mb-4 text-primary">Топ-10 найкращих результатів школи</h4>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="text-center" style="width: 80px;">Місце</th>
+                            <th>Учень</th>
+                            <th>Предмет</th>
+                            <th class="text-center">Бал</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for leader in leaders %}
+                        <tr>
+                            <td class="text-center fw-bold">
+                                {% if loop.index == 1 %}
+                                    <span class="badge bg-warning text-dark rounded-circle p-2" style="width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center;">1</span>
+                                {% elif loop.index == 2 %}
+                                    <span class="badge bg-secondary text-white rounded-circle p-2" style="width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center;">2</span>
+                                {% elif loop.index == 3 %}
+                                    <span class="badge bg-danger text-white rounded-circle p-2" style="width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center;">3</span>
+                                {% else %}
+                                    <span class="text-muted">{{ loop.index }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="fw-bold">{{ leader.login }}</span>
+                                {% if loop.index == 1 %}
+                                    <span class="badge bg-warning text-dark ms-2">Лідер</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-muted">{{ leader.nazva }}</td>
+                            <td class="text-center fw-bold fs-5 text-primary">{{ leader.otsinka }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

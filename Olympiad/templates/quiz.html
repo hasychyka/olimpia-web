@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div id="timer-container" class="fixed-top mt-3 me-3 d-flex justify-content-end pointer-events-none" style="top: 80px;">
+    <div class="glass-card px-4 py-2 shadow-lg d-flex align-items-center gap-2"
+         style="background: rgba(255, 255, 255, 0.95); border: 2px solid #A67B5B;">
+        <i class="bi bi-alarm-fill text-primary fs-4" id="timer-icon"></i>
+        <div>
+            <small class="text-muted d-block lh-1" style="font-size: 0.7rem;">Залишилось часу:</small>
+            <span id="timer-display" class="fw-bold fs-4 font-monospace text-dark">45:00</span>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center pt-4">
+    <div class="col-lg-8">
+
+        <div class="d-flex justify-content-between align-items-center mb-4 mt-4">
+
+            <a href="/dashboard" class="btn btn-outline-danger rounded-pill px-4"
+               onclick="return confirm('Ви впевнені, що хочете вийти? Ваш прогрес буде втрачено!');">
+                <i class="bi bi-arrow-left me-2"></i>Повернутись до тестів
+            </a>
+
+            <span class="badge bg-white text-dark border shadow-sm rounded-pill px-3 py-2 fs-6">
+                Учень: <span class="text-primary">{{ name }}</span>
+            </span>
+        </div>
+
+        <div class="text-center mb-4">
+            <h3 class="fw-bold text-dark"><i class="bi bi-pencil-square me-2 text-primary"></i>Тестування</h3>
+        </div>
+
+        <form id="quizForm" action="/submit" method="POST">
+            {% for q in questions %}
+            <div class="glass-card mb-4 p-4">
+                <div class="d-flex justify-content-between">
+                    <h5 class="fw-bold mb-3 text-dark">
+                        <span class="text-primary me-2">#{{ loop.index }}</span> {{ q.text }}
+                    </h5>
+                    <span class="badge bg-primary rounded-pill align-self-start">{{ q.points }} б.</span>
+                </div>
+
+                <div class="d-flex flex-column gap-2 mt-2">
+                    {% for option in q.options %}
+                    <input type="radio" class="btn-check" name="q_{{ q.id }}" id="opt_{{ option.id }}" value="{{ option.id }}" autocomplete="off">
+                    <label class="btn btn-outline-primary text-start py-3 px-4 rounded-3 border-2 fw-semibold" for="opt_{{ option.id }}">
+                        {{ option.tekst_variantu }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="d-grid pb-5 gap-3">
+                <button type="submit" class="btn btn-success btn-custom py-3 fs-5 shadow" onclick="return confirm('Завершити тест?');">
+                    Завершити тест <i class="bi bi-check-circle-fill ms-2"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let timeLeft = 2700;
+    const timerDisplay = document.getElementById('timer-display');
+    const quizForm = document.getElementById('quizForm');
+
+    const countdown = setInterval(() => {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+        seconds = seconds < 10 ? '0' + seconds : seconds;
+        minutes = minutes < 10 ? '0' + minutes : minutes;
+        timerDisplay.innerHTML = `${minutes}:${seconds}`;
+
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            alert("Час вийшов!");
+            quizForm.submit();
+        }
+        timeLeft -= 1;
+    }, 1000);
+</script>
+
+<style>
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-none > * { pointer-events: auto; }
+</style>
+
+{% endblock %}

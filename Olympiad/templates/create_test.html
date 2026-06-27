@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center fade-in">
+    <div class="col-lg-6">
+        <div class="glass-card p-5">
+            <h2 class="fw-bold text-center mb-4 text-primary">Створити новий тест</h2>
+
+            <form method="POST">
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Назва тесту (Предмет і клас):</label>
+                    <input type="text" name="nazva" class="form-control rounded-pill px-4 py-2" placeholder="Напр: Інформатика 10 клас" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Опис тесту:</label>
+                    <textarea name="opys" class="form-control rounded-3 px-4 py-2" rows="3" placeholder="Короткий опис теми..."></textarea>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-custom shadow py-3">
+                        Створити і перейти до питань <i class="bi bi-arrow-right"></i>
+                    </button>
+                    <a href="/dashboard" class="btn btn-outline-dark rounded-pill py-2">Скасувати</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

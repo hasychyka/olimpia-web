@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center fade-in">
+    <div class="col-lg-8">
+        <div class="glass-card p-5">
+            <h3 class="fw-bold mb-4 text-center">Нове питання</h3>
+
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Текст запитання:</label>
+                    <textarea name="question_text" class="form-control rounded-3" rows="3" required placeholder="Введіть питання..."></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Кількість балів:</label>
+                    <input type="number" name="points" class="form-control rounded-pill" value="1" min="1" max="12" style="width: 100px;">
+                </div>
+
+                <hr>
+                <p class="fw-bold mb-3">Варіанти відповідей (позначте правильний):</p>
+
+                {% for i in range(1, 5) %}
+                <div class="input-group mb-3">
+                    <div class="input-group-text bg-light">
+                        <input class="form-check-input mt-0" type="radio" name="correct_variant" value="{{ i }}" required>
+                    </div>
+                    <input type="text" name="option_{{ i }}" class="form-control" placeholder="Варіант {{ i }}" required>
+                </div>
+                {% endfor %}
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-success btn-custom py-3">
+                        Зберегти питання
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

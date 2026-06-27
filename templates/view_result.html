@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center fade-in">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold text-primary">Аналіз роботи</h2>
+            <button onclick="window.close()" class="btn btn-outline-dark rounded-pill">Закрити</button>
+        </div>
+        <div class="glass-card p-4 mb-4">
+            <h4 class="fw-bold">{{ result.nazva }}</h4>
+            <div class="d-flex justify-content-between mt-3 text-muted">
+                <span><i class="bi bi-person-circle me-2"></i>Учень: <b>{{ result.login }}</b></span>
+                <span><i class="bi bi-calendar me-2"></i>Дата: {{ result.data_prohodzhennya }}</span>
+                <span class="text-dark fw-bold">Оцінка: {{ result.otsinka }}</span>
+            </div>
+        </div>
+        {% if details %}
+            <div class="glass-card p-4">
+                <h5 class="mb-4">Деталі відповідей:</h5>
+                {% for item in details %}
+                <div class="mb-4 p-3 rounded-3 border {% if item.is_correct %}border-success bg-success-subtle{% else %}border-danger bg-danger-subtle{% endif %}">
+                    <p class="fw-bold mb-2">{{ loop.index }}. {{ item.question }}</p>
+                    <div class="d-flex justify-content-between align-items-center small">
+                        <div>
+                            {% if item.is_correct %}
+                                <span class="text-success fw-bold"><i class="bi bi-check-circle-fill me-1"></i>{{ item.user_answer }}</span>
+                            {% else %}
+                                <div class="text-danger mb-1"><i class="bi bi-x-circle-fill me-1"></i>Вибрано: <s>{{ item.user_answer }}</s></div>
+                                <div class="text-success"><i class="bi bi-check-circle me-1"></i>Правильно: {{ item.correct_answer }}</div>
+                            {% endif %}
+                        </div>
+                        <span class="badge bg-white text-dark border">{{ item.points }} / {{ item.max_points }} б.</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-warning text-center">Деталі для цього тесту не збереглися (це старий результат).</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

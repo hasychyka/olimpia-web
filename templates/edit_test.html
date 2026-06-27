@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row fade-in">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold text-primary">{{ test.nazva }}</h2>
+
+                {% if test.predmet %}
+                <div class="badge bg-info text-dark">{{ test.predmet }}</div>
+                {% endif %}
+
+                {% if test.klas %}
+                <div class="badge bg-warning text-dark">{{ test.klas }} клас</div>
+                {% endif %}
+
+                {% if test.chas_hvylyny %}
+                <div class="badge bg-secondary"><i class="bi bi-clock"></i> {{ test.chas_hvylyny }} хв</div>
+                {% endif %}
+            </div>
+            <div>
+                <button type="button" class="btn btn-primary btn-custom shadow-sm px-4 me-2" data-bs-toggle="modal" data-bs-target="#editTestModal">
+                    <i class="bi bi-pencil-square me-2"></i>Редагувати параметри
+                </button>
+                <a href="/add_question/{{ test.id }}" class="btn btn-success btn-custom shadow-sm px-4">
+                    <i class="bi bi-plus-circle me-2"></i>Додати питання
+                </a>
+                <a href="/dashboard" class="btn btn-outline-dark rounded-pill px-4">Завершити</a>
+            </div>
+        </div>
+
+        <div class="glass-card p-4">
+            <h4 class="mb-4">Список питань у тесті:</h4>
+
+            {% if questions %}
+                <div class="list-group">
+                {% for q in questions %}
+                    <div class="list-group-item border-0 border-bottom py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-1">{{ loop.index }}. {{ q.tekst_zapytannya }}</h5>
+                                <span class="badge bg-primary rounded-pill">{{ q.baly }} бал</span>
+                            </div>
+                            <a href="/edit_question/{{ q.id }}" class="btn btn-sm btn-outline-secondary rounded-circle">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-clipboard-x display-4"></i>
+                    <p class="mt-3">У цьому тесті ще немає питань. Додайте перше!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editTestModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content glass-card border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Редагувати параметри тесту</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form action="{{ url_for('update_test_params', test_id=test.id) }}" method="POST">
+            <div class="mb-3">
+                <label class="form-label fw-bold">Назва:</label>
+                <input type="text" name="nazva" class="form-control rounded-pill" value="{{ test.nazva }}" required>
+            </div>
+            <div class="row mb-3">
+                <div class="col-6">
+                    <label class="form-label fw-bold">Предмет:</label>
+                    <select name="predmet" class="form-select rounded-pill">
+                        <option value="Математика" {% if test.predmet == 'Математика' %}selected{% endif %}>Математика</option>
+                        <option value="Українська мова" {% if test.predmet == 'Українська мова' %}selected{% endif %}>Українська мова</option>
+                        <option value="Історія" {% if test.predmet == 'Історія' %}selected{% endif %}>Історія</option>
+                        <option value="Інформатика" {% if test.predmet == 'Інформатика' %}selected{% endif %}>Інформатика</option>
+                        <option value="Фізика" {% if test.predmet == 'Фізика' %}selected{% endif %}>Фізика</option>
+                        <option value="Хімія" {% if test.predmet == 'Хімія' %}selected{% endif %}>Хімія</option>
+                        <option value="Біологія" {% if test.predmet == 'Біологія' %}selected{% endif %}>Біологія</option>
+                        <option value="Географія" {% if test.predmet == 'Географія' %}selected{% endif %}>Географія</option>
+                        <option value="Англійська мова" {% if test.predmet == 'Англійська мова' %}selected{% endif %}>Англійська мова</option>
+                    </select>
+                </div>
+                <div class="col-6">
+                    <label class="form-label fw-bold">Клас:</label>
+                    <input type="number" name="klas" class="form-control rounded-pill" value="{{ test.klas }}" min="1" max="11">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Час (хвилин):</label>
+                <input type="number" name="chas" class="form-control rounded-pill" value="{{ test.chas_hvylyny }}" min="5" required>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success btn-custom">Зберегти зміни</button>
+            </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

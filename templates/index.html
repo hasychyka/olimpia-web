@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row align-items-center py-5" style="min-height: 80vh;">
+    <div class="col-lg-6 mb-5 mb-lg-0">
+        <h1 class="display-3 fw-bold mb-4" style="line-height: 1.2;">
+            Навчання <br>
+            <span class="text-primary">нового покоління</span>
+        </h1>
+        <p class="lead text-muted mb-5">
+            Це сучасна платформа для перевірки знань.
+            Проходьте тести, слідкуйте за успішністю та змагайтеся з іншими учнями.
+        </p>
+
+        {% if session.get('user_id') %}
+            <a href="/dashboard" class="btn btn-primary btn-custom shadow-lg px-5 py-3 fs-5">
+                Перейти до тестів <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        {% else %}
+            <div class="d-flex gap-3">
+                <a href="/register" class="btn btn-primary btn-custom shadow px-4 py-3">Почати навчання</a>
+                <a href="/login" class="btn btn-outline-dark btn-custom px-4 py-3">Увійти</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="col-lg-6">
+        <div class="glass-card p-4 position-relative">
+            <div class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger fs-6 py-2 px-3 shadow">
+                🔥 Hot
+            </div>
+            <img src="{{ url_for('static', filename='book_6.jpg') }}"
+                 alt="Education" class="img-fluid rounded-3">
+        </div>
+    </div>
+</div>
+
+{% endblock %}
